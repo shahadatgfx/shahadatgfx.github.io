@@ -538,91 +538,207 @@
   }
 
   /* ---------- One screen per section on a monitor ----------
-     The hero already fits the first screen. Every section after it now
-     does the same on desktop: each one is at least the viewport height
-     left below the 82px sticky header, top bar included, its content is centred in that
-     screen, and spacing and image heights scale with viewport height,
-     so scrolling to a section shows its heading, its content and the
-     text under its images complete, with nothing cut off below.
-     Selected Work carries 11 pieces plus the closing note cell, which
-     makes 12 cells: two rows of six on a wide monitor, with compact
-     category, title and one short line under each piece, shown
-     complete on its matte exactly as before. Gentle proximity
-     snapping helps each section land squarely under the header
-     without trapping the scroll. Mobile keeps the stacked layout and
-     is never squeezed into one screen. */
+     Measured, not assumed. The sticky top bar and header together are
+     84px tall, so one screen below them is calc(100svh - 84px). Every
+     section is exactly that tall on desktop and its content is sized
+     from viewport height, so the heading, the media and the text under
+     the media all land inside the same screen with nothing hidden or
+     cut at the bottom. This holds at 1920x850 and 1920x800, and the
+     short window tier below keeps it holding on shorter browser
+     windows too, where browser chrome and display scaling leave much
+     less height than the monitor's full resolution. Selected Work
+     carries 11 pieces plus the closing note cell, which makes 12
+     cells: two rows of six on a wide monitor, each piece shown
+     complete on its matte, logo pieces padded, exactly as before.
+     Gentle proximity snapping helps each section land squarely under
+     the header without trapping the scroll. Mobile keeps the stacked
+     layout and is never squeezed into one screen. */
   @media(min-width:1020px){
-    html{scroll-padding-top:82px}
-    section{min-height:calc(100vh - 82px);min-height:calc(100svh - 82px);padding:clamp(30px,4.6vh,48px) 0;display:flex;flex-direction:column;justify-content:center}
-    .label{margin-bottom:8px}
-    .section-head{margin-bottom:clamp(18px,2.8vh,28px)}
-    .section-head h2{font-size:clamp(30px,4vh,38px)}
-    .section-head p{margin-top:10px;font-size:15px}
+    html{scroll-padding-top:84px;scroll-snap-type:y proximity}
+    section{min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);padding:clamp(20px,3.4vh,42px) 0;display:flex;flex-direction:column;justify-content:center}
+    .hero,section,footer.cta-footer{scroll-snap-align:start}
+    .label{margin-bottom:7px;font-size:12px}
+    .section-head{margin-bottom:clamp(14px,2.2vh,24px)}
+    .section-head h2{font-size:clamp(28px,4vh,38px)}
+    .section-head p{margin-top:8px;font-size:14.5px;line-height:1.55;max-width:52em}
+
+    /* Best work in motion: heading, intro, both rolling rows and
+       their labels together in one screen. Tile height comes from
+       viewport height, so the second row is never cut at the bottom.
+       Tiles keep each artwork's exact aspect ratio, shown complete. */
+    .marquee{--mq-h:clamp(132px,24vh,244px)}
+    .marquee + .marquee{margin-top:clamp(12px,2vh,20px)}
+    .mq-tag{margin-top:7px;font-size:9.5px}
 
     /* Selected Work */
     #work .wrap{width:min(1480px,100% - 56px)}
-    #work .section-head{margin-bottom:clamp(16px,2.6vh,26px)}
-    .work-grid{grid-template-columns:repeat(4,1fr);gap:16px}
-    .work-card{padding:10px 10px 12px;border-radius:16px}
-    .work-media{aspect-ratio:auto;height:clamp(118px,17vh,168px);padding:10px;border-radius:11px}
-    .work-card.is-brand .work-media{padding:20px 26px}
-    .work-card.is-wide .work-media{padding:16px 12px}
-    .work-meta{margin:10px 4px 0;gap:0 8px;flex-wrap:nowrap;white-space:nowrap;font-size:9px;letter-spacing:.06em;line-height:1.35}
+    #work .section-head{margin-bottom:clamp(12px,2vh,22px)}
+    .work-grid{grid-template-columns:repeat(4,1fr);gap:14px}
+    .work-card{padding:9px 9px 11px;border-radius:16px}
+    .work-media{aspect-ratio:auto;height:clamp(104px,16.5vh,172px);padding:10px;border-radius:11px}
+    .work-card.is-brand .work-media{padding:18px 24px}
+    .work-card.is-wide .work-media{padding:14px 12px}
+    .work-meta{margin:9px 4px 0;gap:0 8px;flex-wrap:nowrap;white-space:nowrap;font-size:9px;letter-spacing:.06em;line-height:1.35}
     .work-meta span+span::before{margin-right:8px}
-    .work-body{margin:6px 4px 0;gap:8px}
-    .work-body h3{font-size:15px;line-height:1.25;min-height:2.5em}
-    .work-body p{font-size:12.5px;line-height:1.55;margin-top:4px;min-height:3.1em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .work-arrow{width:30px;height:30px}
-    .work-arrow svg{width:13px;height:13px}
+    .work-body{margin:5px 4px 0;gap:8px}
+    .work-body h3{font-size:14.5px;line-height:1.25;min-height:2.5em}
+    .work-body p{font-size:12px;line-height:1.5;margin-top:3px;min-height:3em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .work-arrow{width:28px;height:28px}
+    .work-arrow svg{width:12px;height:12px}
     /* The arrow on each card and the closing note cell carry the
        Behance cue on desktop, so the repeated label row goes and the
        card text stays inside the screen. */
     .work-open{display:none}
-    .work-note{padding:20px;border-radius:16px;font-size:14.5px}
-    .work-note-title{font-size:18px}
+    .work-note{padding:18px;border-radius:16px;font-size:14px;line-height:1.55}
+    .work-note-title{font-size:17px}
 
-    /* Best work in motion */
-    .marquee{--mq-h:clamp(184px,27vh,260px)}
-    .marquee + .marquee{margin-top:20px}
-
-    /* Video */
-    .video-layout{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:30px;align-items:center}
-    .playlist{gap:9px;margin-top:14px}
-    .video-card{grid-template-columns:112px minmax(0,1fr) auto;padding:8px}
-    .playlist + .btn{margin-top:16px}
+    /* Video: the player width is capped from viewport height as well
+       as column width, so the stage, its meta row, the playlist and
+       the button below it all stay in the screen. */
+    .video-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+    .player-shell{width:min(100%,calc((100vh - 84px)*1.02));width:min(100%,calc((100svh - 84px)*1.02));justify-self:center}
+    .player-meta{padding:13px 16px 14px}
+    .player-meta h3{font-size:17.5px}
+    .player-meta p{font-size:13.5px;margin-top:3px}
+    .playlist-head h3{font-size:clamp(20px,2.8vh,25px)}
+    .playlist-head p{margin-top:7px;font-size:14px;line-height:1.55}
+    .playlist{gap:8px;margin-top:13px}
+    .video-card{grid-template-columns:104px minmax(0,1fr) auto;padding:7px;gap:12px}
+    .video-card-text b{font-size:14px}
+    .playlist + .btn{margin-top:13px;min-height:46px}
 
     /* Services */
-    .service-row{padding:clamp(16px,2.4vh,24px) 12px clamp(16px,2.4vh,24px) 20px}
-    .service-row h3{font-size:21px}
-    .service-row p{font-size:15px}
+    .service-row{padding:clamp(13px,2.1vh,22px) 12px clamp(13px,2.1vh,22px) 20px}
+    .service-row h3{font-size:clamp(17px,2.5vh,21px)}
+    .service-row p{font-size:14px;line-height:1.55}
+    .services .section-head .btn{min-height:46px}
 
     /* About */
-    .about-grid{align-items:center}
-    .about-photo{max-width:min(370px,40vh)}
-    .about-copy h2{font-size:44px}
-    .about-roles{margin-top:20px}
-    .about-copy p{font-size:17px;line-height:1.75}
-    .about-timeline{margin-top:30px}
-    .role{padding:17px 0}
-    .social-row{margin-top:32px}
+    .about-grid{align-items:center;gap:clamp(36px,4vw,56px)}
+    .about-photo{max-width:min(350px,42vh)}
+    .about-copy h2{font-size:clamp(32px,5vh,44px)}
+    .about-roles{margin-top:14px}
+    .about-roles span{padding:6px 12px}
+    .about-copy p{font-size:15.5px;line-height:1.65;margin-top:13px}
+    .about-timeline{margin-top:20px}
+    .role{padding:clamp(10px,1.7vh,16px) 0;font-size:14.5px}
+    .about-copy p.about-tools{margin-top:14px;font-size:13.5px}
+    .social-row{margin-top:18px}
+    .social-row a{min-height:42px}
 
-    /* Contact and footer close the page as one screen too */
-    footer.cta-footer{min-height:calc(100vh - 82px);min-height:calc(100svh - 82px);display:flex;flex-direction:column}
+    /* Contact and footer close the page as one screen too: heading,
+       buttons, logo, short line, Dhaka Bangladesh, Menu, Social,
+       WhatsApp CTA and copyright all visible together. */
+    footer.cta-footer{min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);display:flex;flex-direction:column}
     footer.cta-footer .wrap{flex:1;display:flex;flex-direction:column;justify-content:center}
-    .cta-top{padding:clamp(36px,5vh,56px) 0 0}
-    .cta-top h2{font-size:clamp(40px,5.2vh,52px)}
-    .cta-top p{margin-top:14px}
-    .cta-actions{margin-top:24px}
-    .footer-main{margin-top:clamp(36px,5vh,52px);padding-top:clamp(32px,4.4vh,44px)}
-    .footer-bottom{margin-top:clamp(32px,4.4vh,44px)}
+    .cta-top{padding:clamp(22px,3.6vh,44px) 0 0}
+    .cta-top h2{font-size:clamp(34px,5.4vh,52px)}
+    .cta-top p{margin-top:11px;font-size:15px}
+    .cta-actions{margin-top:18px}
+    .cta-actions .btn{min-height:50px;padding:0 24px}
+    .footer-main{margin-top:clamp(24px,3.8vh,44px);padding-top:clamp(20px,3.2vh,38px);gap:30px}
+    .footer-logo-img{height:clamp(32px,4.6vh,42px)}
+    .footer-logo{margin-left:calc(clamp(32px,4.6vh,42px) * -0.2434)}
+    .footer-brand p{margin-top:11px;font-size:14px;line-height:1.6}
+    .footer-loc{margin-top:13px}
+    .footer-col h4{margin-bottom:9px}
+    .footer-col nav a,.footer-col .flist a{min-height:clamp(30px,4.4vh,40px);font-size:14px}
+    .footer-cta .btn{min-height:46px}
+    .footer-bottom{margin-top:clamp(20px,3.2vh,38px);padding-top:16px;padding-bottom:calc(18px + var(--bottom-pad))}
+    .to-top{min-height:38px}
   }
   @media(min-width:1200px){
     .work-grid{grid-template-columns:repeat(6,1fr)}
-    .work-media{height:clamp(144px,19vh,200px)}
   }
-  @media(min-width:1200px) and (min-height:700px){
-    html{scroll-snap-type:y proximity}
-    section,footer.cta-footer{scroll-snap-align:start}
+  /* Short browser windows: display scaling, browser tabs, address and
+     bookmarks bars and the taskbar can leave far less height than the
+     monitor's full resolution. This tier tightens type, media and
+     spacing one more step so each section still shows complete in
+     one screen instead of its lower half hiding below the fold. */
+  @media(min-width:1020px) and (max-height:740px){
+    section{padding:16px 0}
+    .label{margin-bottom:5px;font-size:11px}
+    .section-head{margin-bottom:12px}
+    .section-head h2{font-size:27px}
+    .section-head p{margin-top:6px;font-size:13.5px;line-height:1.5}
+    .marquee{--mq-h:clamp(104px,21vh,150px)}
+    .marquee + .marquee{margin-top:10px}
+    .mq-tag{margin-top:5px}
+    #work .section-head{margin-bottom:10px}
+    .work-grid{gap:11px}
+    .work-card{padding:7px 7px 9px}
+    .work-media{height:clamp(78px,14.5vh,112px);padding:8px}
+    .work-card.is-brand .work-media{padding:13px 18px}
+    .work-card.is-wide .work-media{padding:10px}
+    .work-meta{margin-top:7px}
+    .work-body h3{font-size:13.5px;min-height:2.4em}
+    .work-body p{font-size:11.5px;line-height:1.45;min-height:2.9em}
+    .work-note{padding:14px;font-size:13px}
+    .work-note-title{font-size:15.5px}
+    .player-shell{width:min(100%,calc((100vh - 84px)*0.98));width:min(100%,calc((100svh - 84px)*0.98))}
+    .player-meta{padding:10px 14px 11px}
+    .player-meta h3{font-size:16px}
+    .player-meta p{font-size:12.5px}
+    .player-open{min-height:40px}
+    .playlist-head h3{font-size:19px}
+    .playlist-head p{font-size:13px;margin-top:5px}
+    .playlist{gap:7px;margin-top:10px}
+    .video-card{grid-template-columns:88px minmax(0,1fr) auto;padding:6px}
+    .video-card-text b{font-size:13px}
+    .video-card-text span{font-size:9px;margin-top:2px}
+    .playlist + .btn{margin-top:10px;min-height:42px}
+    .service-row{padding-top:10px;padding-bottom:10px}
+    .service-row h3{font-size:16.5px}
+    .service-row p{font-size:13px}
+    .about-photo{max-width:min(300px,40vh)}
+    .about-copy h2{font-size:30px}
+    .about-roles{margin-top:10px}
+    .about-roles span{font-size:10px;padding:5px 10px}
+    .about-copy p{font-size:14px;line-height:1.6;margin-top:10px}
+    .about-timeline{margin-top:14px}
+    .role{padding:8px 0;font-size:13.5px}
+    .about-copy p.about-tools{margin-top:10px;font-size:12.5px}
+    .social-row{margin-top:13px}
+    .social-row a{min-height:38px;padding:0 15px}
+    .cta-top{padding-top:18px}
+    .cta-top h2{font-size:32px}
+    .cta-top p{margin-top:8px;font-size:14px}
+    .cta-actions{margin-top:14px}
+    .cta-actions .btn{min-height:46px}
+    .footer-main{margin-top:20px;padding-top:16px}
+    .footer-logo-img{height:30px}
+    .footer-logo{margin-left:-7.3px}
+    .footer-brand p{margin-top:8px;font-size:13px}
+    .footer-loc{margin-top:9px;font-size:12.5px}
+    .footer-col h4{margin-bottom:6px;font-size:13px}
+    .footer-col nav a,.footer-col .flist a{min-height:27px;font-size:13px}
+    .footer-cta .btn{min-height:42px}
+    .footer-bottom{margin-top:16px;padding-top:12px;padding-bottom:calc(14px + var(--bottom-pad))}
+    .footer-bottom p{font-size:12px}
+    .to-top{min-height:34px;font-size:12.5px}
+  }
+  /* Very short windows get one more tightening step, so Video,
+     Services, Selected Work and About also stay complete in one
+     screen instead of spilling a few pixels below the fold. */
+  @media(min-width:1020px) and (max-height:640px){
+    section{padding:13px 0}
+    .section-head{margin-bottom:10px}
+    .section-head h2{font-size:25px}
+    .work-media{height:clamp(68px,12.5vh,84px)}
+    .work-body h3{font-size:13px}
+    .work-body p{font-size:11px}
+    .playlist-head h3{font-size:17.5px}
+    .playlist-head p{font-size:12.5px}
+    .playlist{gap:6px;margin-top:8px}
+    .video-card{grid-template-columns:76px minmax(0,1fr) auto;padding:5px;gap:10px}
+    .playlist + .btn{margin-top:8px;min-height:40px}
+    .service-row{padding-top:7px;padding-bottom:7px}
+    .service-row h3{font-size:15.5px}
+    .service-row p{font-size:12.5px;line-height:1.45}
+    .about-copy h2{font-size:28px}
+    .about-copy p{font-size:13.5px}
+    .role{padding:7px 0;font-size:13px}
+    .social-row a{min-height:36px}
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-snap-type:none}
