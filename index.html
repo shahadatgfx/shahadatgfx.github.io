@@ -263,8 +263,13 @@
   a.work-card:hover .work-arrow,a.work-card:focus-visible .work-arrow{background:var(--cyan);border-color:rgba(0,140,190,.3);color:#062A3F;transform:translate(2px,-2px)}
   .work-open{margin:14px 6px 0;padding-top:12px;border-top:1px solid #EDF2F7;font-size:12.5px;font-weight:800;color:var(--cyan-dark);display:flex;align-items:center;gap:7px}
   .work-open::after{content:"\2197";font-size:13px;line-height:1}
-  .work-note{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px;font-weight:500;display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center}
-  .work-note a{font-weight:800;color:var(--cyan-dark)}
+  /* The closing note is the twelfth grid cell, so the 11 pieces plus
+     this cell fill complete rows at every column count and no separate
+     line of text sits under the grid pushing the section taller. */
+  .work-note{margin:0;padding:24px;border-radius:20px;background:radial-gradient(420px 280px at 100% 0%,rgba(0,191,255,.28),transparent 65%),var(--navy);color:#C3D6E8;font-size:15.5px;font-weight:500;line-height:1.65;display:flex;flex-direction:column;justify-content:center;gap:8px;box-shadow:0 14px 30px rgba(11,27,51,.16)}
+  .work-note-title{font-family:"Sora","Manrope",system-ui,sans-serif;font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.2;color:#fff}
+  .work-note a{font-weight:800;color:var(--cyan-soft);text-decoration:none}
+  .work-note a:hover{text-decoration:underline;text-underline-offset:3px}
   @media(max-width:619px){.work-media{aspect-ratio:16/11;padding:14px}.work-card.is-brand .work-media{padding:26px 30px}}
 
   /* ---------- Best work: two endless rows drifting opposite ways.
@@ -531,6 +536,97 @@
     .role{padding:12px 0}
     .cta-top{padding:56px 0 16px}
   }
+
+  /* ---------- One screen per section on a monitor ----------
+     The hero already fits the first screen. Every section after it now
+     does the same on desktop: each one is at least the viewport height
+     left below the 82px sticky header, top bar included, its content is centred in that
+     screen, and spacing and image heights scale with viewport height,
+     so scrolling to a section shows its heading, its content and the
+     text under its images complete, with nothing cut off below.
+     Selected Work carries 11 pieces plus the closing note cell, which
+     makes 12 cells: two rows of six on a wide monitor, with compact
+     category, title and one short line under each piece, shown
+     complete on its matte exactly as before. Gentle proximity
+     snapping helps each section land squarely under the header
+     without trapping the scroll. Mobile keeps the stacked layout and
+     is never squeezed into one screen. */
+  @media(min-width:1020px){
+    html{scroll-padding-top:82px}
+    section{min-height:calc(100vh - 82px);min-height:calc(100svh - 82px);padding:clamp(30px,4.6vh,48px) 0;display:flex;flex-direction:column;justify-content:center}
+    .label{margin-bottom:8px}
+    .section-head{margin-bottom:clamp(18px,2.8vh,28px)}
+    .section-head h2{font-size:clamp(30px,4vh,38px)}
+    .section-head p{margin-top:10px;font-size:15px}
+
+    /* Selected Work */
+    #work .wrap{width:min(1480px,100% - 56px)}
+    #work .section-head{margin-bottom:clamp(16px,2.6vh,26px)}
+    .work-grid{grid-template-columns:repeat(4,1fr);gap:16px}
+    .work-card{padding:10px 10px 12px;border-radius:16px}
+    .work-media{aspect-ratio:auto;height:clamp(118px,17vh,168px);padding:10px;border-radius:11px}
+    .work-card.is-brand .work-media{padding:20px 26px}
+    .work-card.is-wide .work-media{padding:16px 12px}
+    .work-meta{margin:10px 4px 0;gap:0 8px;flex-wrap:nowrap;white-space:nowrap;font-size:9px;letter-spacing:.06em;line-height:1.35}
+    .work-meta span+span::before{margin-right:8px}
+    .work-body{margin:6px 4px 0;gap:8px}
+    .work-body h3{font-size:15px;line-height:1.25;min-height:2.5em}
+    .work-body p{font-size:12.5px;line-height:1.55;margin-top:4px;min-height:3.1em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .work-arrow{width:30px;height:30px}
+    .work-arrow svg{width:13px;height:13px}
+    /* The arrow on each card and the closing note cell carry the
+       Behance cue on desktop, so the repeated label row goes and the
+       card text stays inside the screen. */
+    .work-open{display:none}
+    .work-note{padding:20px;border-radius:16px;font-size:14.5px}
+    .work-note-title{font-size:18px}
+
+    /* Best work in motion */
+    .marquee{--mq-h:clamp(184px,27vh,260px)}
+    .marquee + .marquee{margin-top:20px}
+
+    /* Video */
+    .video-layout{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:30px;align-items:center}
+    .playlist{gap:9px;margin-top:14px}
+    .video-card{grid-template-columns:112px minmax(0,1fr) auto;padding:8px}
+    .playlist + .btn{margin-top:16px}
+
+    /* Services */
+    .service-row{padding:clamp(16px,2.4vh,24px) 12px clamp(16px,2.4vh,24px) 20px}
+    .service-row h3{font-size:21px}
+    .service-row p{font-size:15px}
+
+    /* About */
+    .about-grid{align-items:center}
+    .about-photo{max-width:min(370px,40vh)}
+    .about-copy h2{font-size:44px}
+    .about-roles{margin-top:20px}
+    .about-copy p{font-size:17px;line-height:1.75}
+    .about-timeline{margin-top:30px}
+    .role{padding:17px 0}
+    .social-row{margin-top:32px}
+
+    /* Contact and footer close the page as one screen too */
+    footer.cta-footer{min-height:calc(100vh - 82px);min-height:calc(100svh - 82px);display:flex;flex-direction:column}
+    footer.cta-footer .wrap{flex:1;display:flex;flex-direction:column;justify-content:center}
+    .cta-top{padding:clamp(36px,5vh,56px) 0 0}
+    .cta-top h2{font-size:clamp(40px,5.2vh,52px)}
+    .cta-top p{margin-top:14px}
+    .cta-actions{margin-top:24px}
+    .footer-main{margin-top:clamp(36px,5vh,52px);padding-top:clamp(32px,4.4vh,44px)}
+    .footer-bottom{margin-top:clamp(32px,4.4vh,44px)}
+  }
+  @media(min-width:1200px){
+    .work-grid{grid-template-columns:repeat(6,1fr)}
+    .work-media{height:clamp(144px,19vh,200px)}
+  }
+  @media(min-width:1200px) and (min-height:700px){
+    html{scroll-snap-type:y proximity}
+    section,footer.cta-footer{scroll-snap-align:start}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-snap-type:none}
+  }
 </style>
 </head>
 <body>
@@ -632,7 +728,6 @@
           <span class="label">Portfolio</span>
           <h2>Selected work</h2>
         </div>
-        <p>Branding, social media and video work, shown complete. Select a piece to view the full project on Behance.</p>
       </div>
 
       <div class="work-grid">
@@ -644,7 +739,7 @@
           <div class="work-body">
             <div>
               <h3>Logo and Brand Identity</h3>
-              <p>Logo, colours and a full guideline book for an education brand in London.</p>
+              <p>Logo and guideline book, London brand.</p>
             </div>
             <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
           </div>
@@ -658,7 +753,7 @@
           <div class="work-body">
             <div>
               <h3>Study Abroad Social Media Design</h3>
-              <p>Course posts made so students can see the levels and offers at a glance.</p>
+              <p>Course posts with levels and offers shown.</p>
             </div>
             <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
           </div>
@@ -672,7 +767,7 @@
           <div class="work-body">
             <div>
               <h3>Social Media Reels Editing</h3>
-              <p>Short presenter Reels with captions, cut for Facebook and Instagram. The films themselves are in the video section below.</p>
+              <p>Presenter Reels with captions for social media.</p>
             </div>
             
           </div>
@@ -685,7 +780,7 @@
           <div class="work-body">
             <div>
               <h3>Martyred Intellectuals Day Tribute</h3>
-              <p>A quiet tribute design in black and white and colour, made for 14 December.</p>
+              <p>Tribute in black, white and colour.</p>
             </div>
             <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
           </div>
@@ -699,7 +794,7 @@
           <div class="work-body">
             <div>
               <h3>Smartphone Campaign Design</h3>
-              <p>Clean product posts that show every colour and the offer at a glance.</p>
+              <p>Clean posts showing every colour and offer.</p>
             </div>
             <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
           </div>
@@ -713,7 +808,7 @@
           <div class="work-body">
             <div>
               <h3>Corporate Logo Collection</h3>
-              <p>Simple, strong logos made to stay readable at any size.</p>
+              <p>Simple, strong logos, readable at any size.</p>
             </div>
             <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
           </div>
@@ -727,7 +822,7 @@
           <div class="work-body">
             <div>
               <h3>Summer Campaign Design</h3>
-              <p>Bright seasonal posts with the offer clear in the first second.</p>
+              <p>Bright seasonal posts with a clear offer.</p>
             </div>
             <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
           </div>
@@ -741,7 +836,7 @@
           <div class="work-body">
             <div>
               <h3>Email Campaign Banner</h3>
-              <p>Wide banners built for inboxes, with one clear action.</p>
+              <p>Wide inbox banners with one clear action.</p>
             </div>
             <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
           </div>
@@ -755,7 +850,7 @@
           <div class="work-body">
             <div>
               <h3>Smartphone Colour Range Post</h3>
-              <p>One post that shows the full colour range in a single clean layout.</p>
+              <p>The full colour range in one clean layout.</p>
             </div>
             <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
           </div>
@@ -769,7 +864,7 @@
           <div class="work-body">
             <div>
               <h3>Maritime Logo Design</h3>
-              <p>A bold ship mark built for a maritime ventures brand.</p>
+              <p>A bold ship mark for maritime ventures.</p>
             </div>
             <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
           </div>
@@ -783,14 +878,16 @@
           <div class="work-body">
             <div>
               <h3>Commercial Real Estate Design</h3>
-              <p>Property posts and promos that make a building feel worth visiting. The lake view film is in the video section below.</p>
+              <p>Property posts that make a building worth visiting.</p>
             </div>
             
           </div>
         </article>
+        <div class="work-note reveal">
+          <span class="work-note-title">More work</span>
+          <p>Find more on my <a href="https://www.behance.net/shahadatgfx" target="_blank" rel="noopener">Behance profile</a>, with daily updates on <a href="https://www.instagram.com/shahadatgfx1" target="_blank" rel="noopener">Instagram @shahadatgfx1</a>.</p>
+        </div>
       </div>
-
-      <p class="work-note">More work is on my <a href="https://www.behance.net/shahadatgfx" target="_blank" rel="noopener">Behance profile</a> and daily updates are on <a href="https://www.instagram.com/shahadatgfx1" target="_blank" rel="noopener">Instagram @shahadatgfx1</a>.</p>
     </div>
   </section>
 
